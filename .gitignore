@@ -1,20 +1,28 @@
-# Python virtual environment
+# Python virtual environments
 .venv/
+venv/
 
 # Python cache files
 __pycache__/
 *.py[cod]
 
-# Local datasets
-data/raw/
-data/processed/
-
 # Environment variables and secrets
 .env
 .env.*
-
-# Keep an example configuration if needed
 !.env.example
+
+# All local datasets, manifests and test data
+data/
+
+# Backup files
+*.backup
+*.milestone10_backup
+*.bak
 
 # Pipeline logs
 logs/
+
+# Test and coverage outputs
+.pytest_cache/
+.coverage
+htmlcov/

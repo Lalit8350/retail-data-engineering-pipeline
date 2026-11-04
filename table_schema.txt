@@ -1,0 +1,25 @@
+                                                                  Table "public.retail_transactions"
+           Column            |            Type             | Collation | Nullable |           Default            | Storage  | Compression | Stats target | Description
+-----------------------------+-----------------------------+-----------+----------+------------------------------+----------+-------------+--------------+-------------
+ invoice_no                  | character varying(20)       |           |          |                              | extended |             |              |
+ stock_code                  | character varying(30)       |           |          |                              | extended |             |              |
+ description                 | text                        |           |          |                              | extended |             |              |
+ quantity                    | integer                     |           |          |                              | plain    |             |              |
+ invoice_date                | timestamp without time zone |           |          |                              | plain    |             |              |
+ unit_price                  | numeric(12,4)               |           |          |                              | main     |             |              |
+ customer_id                 | bigint                      |           |          |                              | plain    |             |              |
+ country                     | text                        |           |          |                              | extended |             |              |
+ is_cancellation             | boolean                     |           |          |                              | plain    |             |              |
+ has_missing_customer_id     | boolean                     |           |          |                              | plain    |             |              |
+ has_missing_description     | boolean                     |           |          |                              | plain    |             |              |
+ has_non_positive_quantity   | boolean                     |           |          |                              | plain    |             |              |
+ has_non_positive_unit_price | boolean                     |           |          |                              | plain    |             |              |
+ line_amount                 | numeric(18,4)               |           |          |                              | main     |             |              |
+ transaction_id              | bigint                      |           | not null | generated always as identity | plain    |             |              |
+ source_record_id            | character varying(20)       |           |          |                              | extended |             |              |
+Indexes:
+    "retail_transactions_pkey" PRIMARY KEY, btree (transaction_id)
+    "retail_transactions_source_record_id_key" UNIQUE CONSTRAINT, btree (source_record_id)
+Not-null constraints:
+    "retail_transactions_transaction_id_not_null" NOT NULL "transaction_id"
+Access method: heap
