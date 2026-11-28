@@ -88,6 +88,12 @@ def write_csv(tmp_path, monkeypatch):
 
     monkeypatch.setattr(
         loader,
+        "TEST_CSV",
+        csv_path,
+    )
+
+    monkeypatch.setattr(
+        loader,
         "CSV_PATH",
         csv_path,
     )
